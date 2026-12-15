@@ -1,7 +1,7 @@
 ### Unity Packaging Polish Plan
 
-- Status: In Progress (10/12 tasks complete | Next: E1)
-- Total Estimate: 3h 40m (Remaining: 55m)
+- Status: Complete (12/12 tasks complete)
+- Total Estimate: 3h 40m (Remaining: 0m)
 - Execution Mode: Sequential
 - Delivery: 2 PRs (`refactor: unity packaging` -> `A, B, C`; `feature: unity matrix ci` -> `D, E`)
 - Goal: Reorder repository root folders, harden dotfiles and line endings, migrate README artwork and modular changelogs, and add a minimal `UnityProject/` harness with hardened GitHub Actions matrix CI while leaving package core C#, HLSL, shader, and scene logic untouched.
@@ -41,7 +41,7 @@
 | `B` | [b-artwork-and-social-brand.md](b-artwork-and-social-brand.md) | `Depends on: A1` | `Complete (2/2)` | `35m` | Slice 1: `1280x720` cover, `1280x632` collage GIF, `1280x640` social card, `.github/` cleanup. |
 | `C` | [c-changelogs-and-documentation.md](c-changelogs-and-documentation.md) | `Depends on: A3, B2` | `Complete (3/3)` | `50m` | Slice 1: modular `CHANGELOG.md`, `README.md` + `Documentation/*.md` polish, Slice 1 verification. |
 | `D` | [d-unity-project-harness.md](d-unity-project-harness.md) | `Depends on: C3` | `Complete (2/2)` | `35m` | Slice 2: Docker Hub `unityci/editor` probe and minimal `UnityProject/` test/build harness. |
-| `E` | [e-github-workflows-and-ci-docs.md](e-github-workflows-and-ci-docs.md) | `Depends on: D2` | `Pending (0/2)` | `55m` | Slice 2: self-contained CI checker, `hygiene`/`CI`/`unity`/`cleanup` workflows, `Documentation/CI.md`. |
+| `E` | [e-github-workflows-and-ci-docs.md](e-github-workflows-and-ci-docs.md) | `Depends on: D2` | `Complete (2/2)` | `55m` | Slice 2: self-contained CI checker, `hygiene`/`CI`/`unity`/`cleanup` workflows, `Documentation/CI.md`. |
 
 ### Notes
 

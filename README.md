@@ -25,7 +25,7 @@ Players dig and build into a sparse edit layer over the procedural landscape, pa
 11. Swappable density, meshing, and octree.
 12. Live CPU, GPU, RAM, and VRAM stats.
 
-Detailed about features - see [FEATURES.md](Documentation/FEATURES.md). How the package is tested - see [TESTING.md](Documentation/TESTING.md).
+Detailed about features - see [FEATURES.md](Documentation/FEATURES.md). How the package is tested - see [TESTING.md](Documentation/TESTING.md). Detailed about continuous integration - see [CI.md](Documentation/CI.md).
 
 ### Performance
 
