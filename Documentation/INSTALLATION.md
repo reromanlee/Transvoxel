@@ -1,16 +1,16 @@
 ### Installation
 
-Every way to add Transvoxel to a project, and what each one means for updates. The package lives in the repository's [`UnityPackage/`](../UnityPackage) folder.
+Every way to add Transvoxel to a Unity project and how each option handles updates. The package lives in `UnityPackage/`.
 
 ### Git URL
 
-Open **Window ▸ Package Manager ▸ + ▸ Install package from git URL** and enter:
+Open `Window > Package Manager > + > Install package from git URL` and enter:
 
-```
+```text
 https://github.com/reromanlee/Transvoxel.git?path=/UnityPackage
 ```
 
-Or add it to `Packages/manifest.json` by hand:
+Or add it directly to `Packages/manifest.json`:
 
 ```json
 {
@@ -20,22 +20,22 @@ Or add it to `Packages/manifest.json` by hand:
 }
 ```
 
-1. **The `?path=` part is required.** Without it the Package Manager finds no `package.json` at the repository root and refuses the URL.
-2. **This tracks `main`.** For anything you intend to ship, pin a release tag from the [releases page](https://github.com/reromanlee/Transvoxel/releases). Tags are the bare version with no `v` prefix, and the `#tag` always goes last: `https://github.com/reromanlee/Transvoxel.git?path=/UnityPackage#<version>`.
-3. **Releases up to 2.0.0 keep the package at the repository root**, so pin them without `?path=`: `https://github.com/reromanlee/Transvoxel.git#2.0.0`.
-4. **Unity needs Git 2.14.0 or newer on your `PATH`.** "No 'git' executable was found" in the Package Manager means exactly that.
-5. **Nothing updates on its own.** An unpinned URL gets an **Update** button that re-resolves to the latest commit on `main`; a pinned tag stays put until you change it.
-6. **Git installs are read-only.** To change the package, install it from a local clone instead.
+1. Required `?path=` suffix: without `?path=/UnityPackage`, Package Manager finds no `package.json` at the repository root and rejects the URL.
+2. Tracking vs pinning: the bare URL tracks `main`. For production projects, pin a release tag from the [releases page](https://github.com/reromanlee/Transvoxel/releases) with no `v` prefix and `#tag` placed last: `https://github.com/reromanlee/Transvoxel.git?path=/UnityPackage#<version>`.
+3. Legacy releases (`<= 2.0.0`): releases up to `2.0.0` kept the package at the repository root, so pin them without `?path=`: `https://github.com/reromanlee/Transvoxel.git#2.0.0`.
+4. Git requirement: Unity requires Git `2.14.0` or newer on `PATH`.
+5. Manual updates: unpinned URLs show an `Update` button in Package Manager; pinned tags stay frozen until changed.
+6. Read-only installs: Git installs are read-only; use a local clone to modify package files.
 
 ### Release tarball
 
-Every [release](https://github.com/reromanlee/Transvoxel/releases) attaches `com.reromanlee.transvoxel-<version>.tgz`, about 0.8 MB. No Git is needed, and the version is frozen.
+Each [release](https://github.com/reromanlee/Transvoxel/releases) attaches `com.reromanlee.transvoxel-<version>.tgz` (about 0.8 MB). Tarballs require no Git installation and keep versions frozen.
 
-1. Download the `.tgz` from the release.
-2. Put it inside your project, for example in the `Packages/` folder next to `manifest.json`, so the path stays valid for everyone who clones the project.
-3. Open **Window ▸ Package Manager ▸ + ▸ Install package from tarball** and pick the file.
+1. Download the `.tgz` file from the release.
+2. Place it inside your project (for example in `Packages/` next to `manifest.json`) so the relative path stays valid for all collaborators.
+3. Open `Window > Package Manager > + > Install package from tarball` and select the archive.
 
-Unity records a `file:` path to the archive, relative to the project's `Packages` folder:
+Unity records a relative `file:` dependency inside `Packages/manifest.json`:
 
 ```json
 {
@@ -45,11 +45,11 @@ Unity records a `file:` path to the archive, relative to the project's `Packages
 }
 ```
 
-**Keep the `.tgz` where it is.** Unity reads it whenever it resolves packages, so moving or deleting it breaks the project, and an absolute path outside the project works only on your machine.
+Keep the `.tgz` file at that location. Unity reads it whenever packages resolve, so moving or deleting it breaks resolution, and absolute paths outside the project work only on one machine.
 
 ### Local clone
 
-For working on the package, point a `file:` path at the clone's `UnityPackage/` folder, and your edits are live with no reinstall between changes:
+When developing or contributing to the package, point a `file:` path at the clone's `UnityPackage/` folder so edits apply live with no reinstall:
 
 ```json
 {
@@ -59,9 +59,9 @@ For working on the package, point a `file:` path at the clone's `UnityPackage/` 
 }
 ```
 
-The path is relative to the project's `Packages` folder and must end at the folder holding `package.json`, not at the repository root. Unity writes `.meta` files into the clone, which is what you want when working on the package.
+The path is relative to the project's `Packages/` folder and must target `UnityPackage/` where `package.json` resides, not the repository root. Unity writes `.meta` files directly into the clone.
 
 ### After installing
 
-1. **The demo is a sample.** Import it from **Window ▸ Package Manager ▸ Transvoxel ▸ Samples**; see [USAGE.md](USAGE.md#interactive-demo).
-2. **Tests are opt-in.** Add the package to `testables` to run them; see [TESTING.md](TESTING.md).
+1. Demo sample: import `Interactive Demo` from `Window > Package Manager > Transvoxel > Samples`; see [USAGE.md](USAGE.md#interactive-demo).
+2. Opt-in tests: add `com.reromanlee.transvoxel` to `testables` to run EditMode and PlayMode suites; see [TESTING.md](TESTING.md).

@@ -9,7 +9,16 @@
   "license": "MIT",
   "documentationUrl": "https://github.com/reromanlee/Transvoxel#readme",
   "changelogUrl": "https://github.com/reromanlee/Transvoxel/blob/main/CHANGELOG.md",
-  "keywords": [],
+  "keywords": [
+    "voxel",
+    "terrain",
+    "transvoxel",
+    "octree",
+    "urp",
+    "lod",
+    "procedural",
+    "compute"
+  ],
   "licensesUrl": "https://github.com/reromanlee/Transvoxel/blob/main/LICENSE.md",
   "author": {
     "name": "Roman Likhadievski",
