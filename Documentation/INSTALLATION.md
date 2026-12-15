@@ -40,7 +40,7 @@ Unity records a relative `file:` dependency inside `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.reromanlee.transvoxel": "file:com.reromanlee.transvoxel-2.0.0.tgz"
+    "com.reromanlee.transvoxel": "file:com.reromanlee.transvoxel-2.1.0.tgz"
   }
 }
 ```
