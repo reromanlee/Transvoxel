@@ -1,7 +1,7 @@
 ### Unity Packaging Polish Plan
 
-- Status: In Progress (8/12 tasks complete | Next: D1)
-- Total Estimate: 3h 40m (Remaining: 1h 30m)
+- Status: In Progress (10/12 tasks complete | Next: E1)
+- Total Estimate: 3h 40m (Remaining: 55m)
 - Execution Mode: Sequential
 - Delivery: 2 PRs (`refactor: unity packaging` -> `A, B, C`; `feature: unity matrix ci` -> `D, E`)
 - Goal: Reorder repository root folders, harden dotfiles and line endings, migrate README artwork and modular changelogs, and add a minimal `UnityProject/` harness with hardened GitHub Actions matrix CI while leaving package core C#, HLSL, shader, and scene logic untouched.
@@ -40,10 +40,10 @@
 | `A` | [a-root-and-harden-rules.md](a-root-and-harden-rules.md) | `Independent` | `Complete (3/3)` | `45m` | Slice 1: root reorder, HardenRules dotfiles, UPM metadata, repo-wide LF. |
 | `B` | [b-artwork-and-social-brand.md](b-artwork-and-social-brand.md) | `Depends on: A1` | `Complete (2/2)` | `35m` | Slice 1: `1280x720` cover, `1280x632` collage GIF, `1280x640` social card, `.github/` cleanup. |
 | `C` | [c-changelogs-and-documentation.md](c-changelogs-and-documentation.md) | `Depends on: A3, B2` | `Complete (3/3)` | `50m` | Slice 1: modular `CHANGELOG.md`, `README.md` + `Documentation/*.md` polish, Slice 1 verification. |
-| `D` | [d-unity-project-harness.md](d-unity-project-harness.md) | `Depends on: C3` | `Pending (0/2)` | `35m` | Slice 2: Docker Hub `unityci/editor` probe and minimal `UnityProject/` test/build harness. |
+| `D` | [d-unity-project-harness.md](d-unity-project-harness.md) | `Depends on: C3` | `Complete (2/2)` | `35m` | Slice 2: Docker Hub `unityci/editor` probe and minimal `UnityProject/` test/build harness. |
 | `E` | [e-github-workflows-and-ci-docs.md](e-github-workflows-and-ci-docs.md) | `Depends on: D2` | `Pending (0/2)` | `55m` | Slice 2: self-contained CI checker, `hygiene`/`CI`/`unity`/`cleanup` workflows, `Documentation/CI.md`. |
 
 ### Notes
 
 1. GitHub Actions secrets `UNITY_EMAIL`, `UNITY_LICENSE`, and `UNITY_PASSWORD` were verified present via `gh secret list` on 2026-12-15.
-2. Exact locked `unityci/editor` Docker Hub tags for `6000.3.*` LTS and `6000.5.*` will be recorded here by task `D1` before authoring `.github/workflows/unity.yml`.
+2. Locked live Docker Hub `unityci/editor` versions (all 7 modules `base`, `android`, `ios`, `linux-il2cpp`, `mac-mono`, `webgl`, `windows-mono` verified on `-3` and `-4` tags): `6000.3.28f1` (Unity 6.3 LTS) and `6000.5.11f1` (Unity 6.5); UPM packages verified on `packages.unity.com`: `com.unity.test-framework` `1.4.6`, `com.unity.inputsystem` `1.20.2`.

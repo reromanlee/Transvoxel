@@ -1,0 +1,15 @@
+/Library/
+/Logs/
+/Temp/
+/UserSettings/
+/Obj/
+/obj/
+/Build/
+/Builds/
+/MemoryCaptures/
+/ProjectSettings/
+/Packages/packages-lock.json
+*.csproj
+*.sln
+/Assets/Samples/
+/Assets/Samples.meta
