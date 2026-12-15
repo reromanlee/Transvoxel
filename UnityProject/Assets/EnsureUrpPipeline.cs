@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
@@ -35,3 +36,4 @@ namespace reromanlee.Transvoxel.ContinuousIntegration
         }
     }
 }
+#endif
