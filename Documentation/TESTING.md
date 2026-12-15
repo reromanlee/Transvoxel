@@ -36,3 +36,5 @@ Add `com.reromanlee.transvoxel` to `testables` in your project's `Packages/manif
 ```
 
 Open `Window > General > Test Runner` and run the EditMode and PlayMode suites. Both test assemblies compile only when listed under `testables` (`UNITY_INCLUDE_TESTS`), so consumer projects pay zero compile overhead when opting out. The required `com.unity.test-framework` package is already resolved through URP dependencies.
+
+Detailed about continuous integration - see [CI.md](CI.md).

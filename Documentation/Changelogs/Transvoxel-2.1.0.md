@@ -4,6 +4,7 @@
 2. Reordered root packaging and hardened repository guardrails: moved reference papers and original C++ tables from `Sources/` into `Documentation/Sources/` preserving Git LFS tracking, migrated README artwork from `.github/` into `Documentation/Assets/` (`1280x720` cover and `1280x632` animated collage strip), added a `1280x640` `.github/social-preview.png` card, added `UnityPackage/.npmignore`, populated lowercase `package.json` keywords, removed the redundant `UNITY_EDITOR` define constraint from the Editor assembly, persisted `.editorconfig`, `.gitattributes`, and `.gitignore`, and normalized LF line endings across tracked text files.
 3. Restructured documentation and changelogs: condensed `README.md` into a concise overview backed by detail pages in `Documentation/` (`FEATURES.md`, `PERFORMANCE.md`, `USAGE.md`, `SHADERS.md`, `INSTALLATION.md`, `TESTING.md`) and modular per-version changelogs in `Documentation/Changelogs/`.
 4. Moved EditMode tests into a dedicated `Tests/Editor/` assembly gated by `UNITY_INCLUDE_TESTS` so consumer projects no longer compile test code or NUnit references unless the package is listed in `testables`.
+5. Added a minimal `UnityProject/` CI harness and hardened GitHub Actions workflows (`hygiene.yml` cross-OS UPM/hygiene/tarball validation via `.github/scripts/check_repository.py`, tree-SHA-gated `continuous-integration.yml` -> `unity.yml` testing Unity `6000.3.28f1` and `6000.5.11f1` with zero-warning checks and 6-platform sample player builds, nightly `cleanup.yml`, and `Documentation/CI.md`).
 
 ### Bugfixes
 
