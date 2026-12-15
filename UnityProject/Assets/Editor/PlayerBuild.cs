@@ -13,11 +13,6 @@ namespace reromanlee.Transvoxel.ContinuousIntegration
             "Assets/Samples/InteractiveDemo/Scenes/TransvoxelDemo.unity"
         };
 
-        private static readonly string[] ExtraDefines =
-        {
-            "ENABLE_INPUT_SYSTEM"
-        };
-
         public static void Build()
         {
             foreach (string scenePath in ScenePaths)
@@ -41,8 +36,7 @@ namespace reromanlee.Transvoxel.ContinuousIntegration
                 scenes = ScenePaths,
                 target = target,
                 targetGroup = BuildPipeline.GetBuildTargetGroup(target),
-                locationPathName = ReadCommandLineValue("-customBuildPath"),
-                extraScriptingDefines = ExtraDefines
+                locationPathName = ReadCommandLineValue("-customBuildPath")
             });
 
             if (report.summary.result != BuildResult.Succeeded)
