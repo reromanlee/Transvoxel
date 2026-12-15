@@ -1,0 +1,38 @@
+# Tells editors and AgentClarity how to save files: https://editorconfig.org
+root = true
+
+[*]
+charset = utf-8
+# Encodings EncodeText tries for files that are not UTF-8 yet.
+encodetext_legacy = cp1252, cp1251, cp866, koi8-r
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{json,yml,yaml,md,markdown,svg}]
+indent_style = space
+indent_size = 2
+
+[*.{ts,tsx,js,jsx,mjs,cjs}]
+indent_style = space
+indent_size = 2
+
+[*.py]
+indent_style = space
+indent_size = 4
+
+[*.cs]
+indent_style = space
+indent_size = 4
+csharp_prefer_braces = true:warning
+
+# Windows PowerShell 5.1 reads scripts without a byte order mark in the local legacy encoding.
+[*.{ps1,psm1,psd1}]
+charset = utf-8-bom
+
+[*.{bat,cmd}]
+end_of_line = crlf
+
+# PDF reference papers start with an ASCII header before compressed streams.
+[*.pdf]
+encodetext = skip
