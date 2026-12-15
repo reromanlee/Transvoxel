@@ -64,7 +64,7 @@ Detailed about performance - see [PERFORMANCE.md](Documentation/PERFORMANCE.md).
    }
    ```
 
-3. Tarball. Download `com.reromanlee.transvoxel-2.0.0.tgz` from the [latest release](https://github.com/reromanlee/Transvoxel/releases/latest), place it in `Packages/`, and choose `+ > Install package from tarball` in Package Manager.
+3. Tarball. Download `com.reromanlee.transvoxel-2.1.0.tgz` from the [latest release](https://github.com/reromanlee/Transvoxel/releases/latest), place it in `Packages/`, and choose `+ > Install package from tarball` in Package Manager.
 
 Import the `Interactive Demo` sample from the package's `Samples` tab in Package Manager.
 
