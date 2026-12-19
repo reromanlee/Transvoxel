@@ -1,7 +1,7 @@
 ### Clean Slate 1.0.0 Release Plan
 
-- Status: In Progress (3/8 tasks complete | Next: C1)
-- Total Estimate: 2h 10m (Remaining: 1h 30m)
+- Status: In Progress (4/8 tasks complete | Next: D1)
+- Total Estimate: 2h 10m (Remaining: 1h 15m)
 - Execution Mode: Sequential
 - Delivery: 6 PRs (`create: repository base` -> `A`; `feature: transvoxel core` -> `B`; `feature: interactive demo` -> `C`; `feature: package tests` -> `D`; `create: docs and visuals` -> `E`; `feature: unity matrix ci` -> `F`)
 - Goal: Populate the empty `reromanlee/Transvoxel` repository with a clean, verified signed git history starting from an empty SSH-signed root commit on `main`, landing the complete current `TransvoxelOld` codebase across 6 sequential squash-merged `repository-workflow` PRs as `1.0.0`, passing cross-OS CI, and publishing lightweight tag `1.0.0` plus GitHub Release `v1.0.0` with a freshly packed `com.reromanlee.transvoxel-1.0.0.tgz` tarball.
@@ -38,7 +38,7 @@
 | --- | --- | --- | --- | --- | --- |
 | `A` | [a-repository-base.md](a-repository-base.md) | `Independent` | `Complete (2/2)` | `20m` | Empty signed root commit + PR 1 (`create: repository base`). |
 | `B` | [b-transvoxel-core.md](b-transvoxel-core.md) | `Depends on: A2` | `Complete (1/1)` | `20m` | PR 2 (`feature: transvoxel core`): Runtime, Editor, `1.0.0` manifests. |
-| `C` | [c-interactive-demo.md](c-interactive-demo.md) | `Depends on: B1` | `Pending (0/1)` | `15m` | PR 3 (`feature: interactive demo`): `Samples~/InteractiveDemo` + manifest registration. |
+| `C` | [c-interactive-demo.md](c-interactive-demo.md) | `Depends on: B1` | `Complete (1/1)` | `15m` | PR 3 (`feature: interactive demo`): `Samples~/InteractiveDemo` + manifest registration. |
 | `D` | [d-package-tests.md](d-package-tests.md) | `Depends on: C1` | `Pending (0/1)` | `15m` | PR 4 (`feature: package tests`): `Tests/Editor` and `Tests/Runtime`. |
 | `E` | [e-docs-and-visuals.md](e-docs-and-visuals.md) | `Depends on: D1` | `Pending (0/1)` | `25m` | PR 5 (`create: docs and visuals`): `1.0.0` README, CHANGELOG, docs, brand artwork. |
 | `F` | [f-unity-matrix-ci.md](f-unity-matrix-ci.md) | `Depends on: E1` | `Pending (0/2)` | `35m` | PR 6 (`feature: unity matrix ci`) + `1.0.0` tag, release `v1.0.0`, and `.tgz` tarball. |
