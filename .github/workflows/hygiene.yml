@@ -1,0 +1,64 @@
+name: Hygiene
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+
+      - name: Run repository and UPM hygiene checks
+        run: python .github/scripts/check_repository.py
+
+      - name: Verify UPM tarball packing budget
+        working-directory: UnityPackage
+        shell: bash
+        run: |
+          npm pack --dry-run --json > "$RUNNER_TEMP/pack-report.json"
+          python -c "
+          import json, os, pathlib, sys
+          report = json.loads(pathlib.Path(os.environ['RUNNER_TEMP'], 'pack-report.json').read_text(encoding='utf-8'))[0]
+          size = report['size']
+          files = [entry['path'] for entry in report['files']]
+          bad = [p for p in files if p.startswith(('.github/', '.claude/', '.agents/', 'Sources/'))]
+          if bad:
+              sys.exit(f'Unexpected files in tarball: {bad}')
+          if size > 2_500_000:
+              sys.exit(f'Tarball exceeds 2.5 MB budget: {size} bytes')
+          print(f'UPM tarball dry-run OK: {len(files)} files, {size} bytes packed.')
+          "
