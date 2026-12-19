@@ -1,0 +1,52 @@
+## OS generated files and local secrets
+.DS_Store
+Thumbs.db
+.env
+.env.*
+
+## Local agent state
+.claude/
+.agents/
+
+## NuGet Packages
+*.nupkg
+
+## Node and TypeScript dependencies and builds
+node_modules/
+dist/
+
+## Python caches
+__pycache__/
+*.py[cod]
+
+## IDE - Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## IDE - Visual Studio Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+## IDE - Rider
+.idea/
+*.sln.iml
+
+## UnityProject generated files
+/UnityProject/Build/
+/UnityProject/Builds/
+/UnityProject/Library/
+/UnityProject/Logs/
+/UnityProject/MemoryCaptures/
+/UnityProject/Obj/
+/UnityProject/obj/
+/UnityProject/Packages/packages-lock.json
+/UnityProject/ProjectSettings/
+/UnityProject/Temp/
+/UnityProject/UserSettings/
+/UnityProject/*.csproj
+/UnityProject/*.sln

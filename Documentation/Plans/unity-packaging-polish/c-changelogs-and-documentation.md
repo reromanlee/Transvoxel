@@ -1,0 +1,23 @@
+### C. Modular Changelogs and Documentation Polish (Depends on: A3, B2 | Est: 50m)
+
+### Context and Approach
+
+Migrates root `CHANGELOG.md` to `RepositoryWorkflow` modular format under `Documentation/Changelogs/`, rewrites `README.md` to pass every `RepositoryWorkflow`, `CleanMarkdown`, `CleanText`, and `DenseText` invariant while preserving the author's technical substance, and cleans all 6 `Documentation/*.md` detail pages (updating the `Sources/` link to `Documentation/Sources/`). Completes Slice 1 (`refactor: unity packaging`) with a full automated verification sweep.
+
+- [x] C1. Migrate CHANGELOG.md to modular Documentation/Changelogs/ (Depends on: A3 | Tier: Middle | Effort: Medium | Est: 15m)
+  - Context: Root `CHANGELOG.md` currently uses Keep-a-Changelog `#`/`##` headings and inline notes, failing `repository_workflow.py` and `clean_markdown.py`. Keeping package version at `2.0.0` routes post-2.0.0 work into `Transvoxel-Unreleased.md` and preserves `2.0.0` release notes in `Transvoxel-2.0.0.md`.
+  - Scope & Entry: `Scope: root CHANGELOG.md and Documentation/Changelogs/`, `Entry: CHANGELOG.md`, `Documentation/Changelogs/Transvoxel-Unreleased.md`, `Documentation/Changelogs/Transvoxel-2.0.0.md`
+  - Action: Replace root `CHANGELOG.md` with the `### Changelogs` newest-first pipe table linking `Unreleased` and `2.0.0`; author `Documentation/Changelogs/Transvoxel-Unreleased.md` and `Documentation/Changelogs/Transvoxel-2.0.0.md` with `###` headings (`### What's new`, `### Bugfixes`), importance-ordered `1.` lists, `CleanMarkdown`, `CleanText`, `0` relative `.md` links, and `0` `#N` PR/issue refs.
+  - Verify: `repository_workflow.py check CHANGELOG.md Documentation/Changelogs/` exits `0`, `clean_markdown.py check CHANGELOG.md Documentation/Changelogs/` exits `0`, and `clean_text.py check CHANGELOG.md Documentation/Changelogs/` exits `0`.
+
+- [x] C2. Polish README.md layout, lead paragraph, and artwork links (Depends on: B2, C1 | Tier: Middle | Effort: Medium | Est: 20m)
+  - Context: Fixes all `repository_workflow.py` findings on `README.md` (`readme-lead-paragraph-count`, `readme-lead-length`, `readme-stacked-images`, `readme-list-period`) plus `CleanMarkdown` (removes `**...**`, raw HTML `<img>` and `<table>`) and `CleanText` (replaces Unicode arrows and copyright glyphs with ASCII).
+  - Scope & Entry: `Scope: root README.md`, `Entry: README.md`
+  - Action: Write one `180-195`-character plain-text lead paragraph under `### About Transvoxel` (zero backticks or Markdown links), followed by blank-line-separated `![Transvoxel landscape](Documentation/Assets/transvoxel-cover.png)` and `![Transvoxel LOD transitions and terraforming](Documentation/Assets/transvoxel-collage.gif)`, followed by `<= 2` concise paragraphs (`<= 500` chars each); keep fixed `###` section order (`Features`, `Performance`, `Requirements`, `Limitations`, `How to install`, `How to use`, `License`), end every list item with `.` (or `:` before code fences), strip bold/italic/HTML, and replace Unicode punctuation with ASCII.
+  - Verify: `repository_workflow.py check README.md` exits `0` with `0` warnings, `clean_markdown.py check README.md` exits `0`, and `clean_text.py check README.md` exits `0`.
+
+- [x] C3. Polish Documentation detail pages and run Slice 1 verification sweep (Depends on: C2 | Tier: Middle | Effort: Medium | Est: 15m)
+  - Context: Updates `Documentation/*.md` for `CleanMarkdown`, `CleanText`, and the moved `Documentation/Sources/` path, ensuring Slice 1 (`refactor: unity packaging`) exits `0` across all active packaging, hardening, workflow, brand, Markdown, encoding, and line-ending validators.
+  - Scope & Entry: `Scope: Documentation/*.md`, `Entry: Documentation/FEATURES.md`, `Documentation/INSTALLATION.md`, `Documentation/PERFORMANCE.md`, `Documentation/SHADERS.md`, `Documentation/TESTING.md`, `Documentation/USAGE.md`
+  - Action: Remove bold/italic/raw HTML `<sup>` tags and non-ASCII glyphs (menu triangles, arrows, em/en dashes, multiplication/minus signs, copyright signs, and superscript digits) across all 6 `Documentation/*.md` files without losing technical precision; update `Documentation/FEATURES.md` reference link from `../Sources` to `Sources/`; run full Slice 1 validation suite across the workspace.
+  - Verify: `unity_package.py check . --require-package`, `harden_rules.py check . --strict`, `repository_workflow.py check .`, `product_brand.py check --strict Documentation/Assets/ .github/social-preview.*`, `clean_markdown.py check .`, `clean_text.py check README.md CHANGELOG.md LICENSE.md Documentation/ .editorconfig .gitattributes .gitignore`, `encode_text.py check .`, and `line_endings.py check .` all exit `0`.
